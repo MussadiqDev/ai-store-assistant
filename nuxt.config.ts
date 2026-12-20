@@ -5,12 +5,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Fjellstad Outdoor · AI Shopping Assistant',
-      meta: [{ name: 'description', content: 'A Nuxt + OpenAI shopping assistant demo with tool calling over a product catalog.' }]
+      meta: [{ name: 'description', content: 'A Nuxt shopping assistant demo with LLM tool calling over a product catalog.' }]
     }
   },
   runtimeConfig: {
-    // Server-only. Set with NUXT_OPENAI_API_KEY / NUXT_OPENAI_MODEL (or OPENAI_API_KEY below).
-    openaiApiKey: process.env.OPENAI_API_KEY ?? '',
-    openaiModel: process.env.OPENAI_MODEL ?? 'gpt-5.6-terra'
+    // Server-only. Works with any OpenAI-compatible provider (see .env.example).
+    aiApiKey: process.env.AI_API_KEY ?? process.env.OPENAI_API_KEY ?? '',
+    aiBaseUrl: process.env.AI_BASE_URL ?? '',
+    aiModel: process.env.AI_MODEL ?? 'openai/gpt-oss-120b'
   }
 })

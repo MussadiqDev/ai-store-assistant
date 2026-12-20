@@ -31,3 +31,10 @@ describe('catalog search', () => {
     expect(listCategories()).toEqual(['jackets', 'footwear', 'bags', 'camping', 'accessories'])
   })
 })
+
+describe('catalog search with an unknown category', () => {
+  it('treats the unknown category as a keyword instead of returning nothing', () => {
+    const results = searchProducts({ category: 'midlayer' })
+    expect(results.map((p) => p.id)).toContain('jkt-003')
+  })
+})

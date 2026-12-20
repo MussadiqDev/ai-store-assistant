@@ -14,7 +14,8 @@ const suggestions = [
 async function submit(text = draft.value) {
   if (!text.trim()) return
   draft.value = ''
-  await send(text)
+  const sent = await send(text)
+  if (!sent) draft.value = text
 }
 
 watch(
@@ -45,7 +46,7 @@ watch(
       <div class="how">
         <p class="label">How it works</p>
         <p>
-          The assistant uses OpenAI tool calling to search a real product catalog, check stock, and show the
+          The assistant uses LLM tool calling to search the product catalog, check stock, and show the
           products it recommends as cards. It never invents products or prices.
         </p>
       </div>

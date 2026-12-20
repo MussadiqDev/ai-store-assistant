@@ -23,13 +23,18 @@ export function getProduct(id: string): Product | undefined {
  * query words match. Filters are applied before ranking.
  */
 export function searchProducts(filters: SearchFilters, limit = 6): Product[] {
-  const words = (filters.query ?? '')
+  // Models sometimes invent a category ("base layers"). Treat unknown ones as keywords.
+  const category = filters.category?.toLowerCase()
+  const knownCategory = category && listCategories().includes(category) ? category : undefined
+  const query = knownCategory || !category ? filters.query : `${filters.query ?? ''} ${category}`
+
+  const words = (query ?? '')
     .toLowerCase()
     .split(/\s+/)
     .filter((w) => w.length > 1)
 
   const scored = products
-    .filter((p) => !filters.category || p.category === filters.category.toLowerCase())
+    .filter((p) => !knownCategory || p.category === knownCategory)
     .filter((p) => filters.maxPrice === undefined || p.price <= filters.maxPrice)
     .filter((p) => !filters.inStockOnly || p.stock > 0)
     .map((p) => {
